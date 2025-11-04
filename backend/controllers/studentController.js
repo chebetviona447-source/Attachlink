@@ -1,5 +1,6 @@
 import Student from "../models/Student.js";
-
+// import {Student}  from "../models/Student";
+// const Student = require("../models/Student");
 // ✅ Register a new student
 export const registerStudent = async (req, res) => {
   try {
