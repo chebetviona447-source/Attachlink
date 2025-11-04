@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Company Login</title>
+  <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body style="font-family: Arial; background:#f9f9f9;">
+
+  <h2 style="text-align:center; color:#28a745;">Company Login</h2>
+
+  <form id="companyLoginForm"
+        style="max-width:400px; margin:30px auto; background:white; padding:20px; border-radius:8px; box-shadow:0 0 10px rgba(0,0,0,0.1);">
+
+    <label>Email:</label><br>
+    <input type="email" id="email" required style="width:100%; padding:10px; margin-bottom:10px;"><br>
+
+    <label>Password:</label><br>
+    <input type="password" id="password" required style="width:100%; padding:10px; margin-bottom:10px;"><br>
+
+    <button type="submit"
+            style="width:100%; padding:12px; background:#28a745; color:white; border:none; border-radius:5px; font-weight:bold;">
+      Login
+    </button>
+
+    <p id="loginMsg" style="text-align:center; margin-top:15px;"></p>
+  </form>
+
+  <script>
+    document.getElementById("companyLoginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const data = {
+        email: document.getElementById("email").value,
+        password: document.getElementById("password").value
+      };
+
+      const msg = document.getElementById("loginMsg");
+
+      try {
+        const response = await fetch("http://localhost:5000/api/company/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(data)
+        });
+
+        const result = await response.json();
+
+        if (response.ok) {
+          msg.style.color = "green";
+          msg.textContent = "✅ Login successful! Redirecting...";
+          localStorage.setItem("companyToken", result.token);
+          setTimeout(() => window.location.href = "company-dashboard.html", 2000);
+        } else {
+          msg.style.color = "red";
+          msg.textContent = "❌ " + (result.error || "Invalid credentials");
+        }
+      } catch (error) {
+        msg.style.color = "red";
+        msg.textContent = "⚠️ Could not connect to server.";
+      }
+    });
+  </script>
+
+</body>
+</html>

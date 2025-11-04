@@ -4,7 +4,7 @@ const companySchema = new mongoose.Schema({
   name: { type: String, required: true },
   industry: String,
   location: String,
-  email: String,
+  email: { type: String, required: true, unique: true },  // ✅ required for login
   phone: String,
   website: String,
   availablePositions: [String],
@@ -21,6 +21,9 @@ const companySchema = new mongoose.Schema({
   attachedStudents: [{ type: mongoose.Schema.Types.ObjectId, ref: "Student" }],
   slotsAvailable: Number,
   dateAdded: { type: Date, default: Date.now },
+
+  // ✅ new field for authentication
+  password: { type: String, required: true },
 });
 
 const Company = mongoose.model("Company", companySchema);

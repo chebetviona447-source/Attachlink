@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Company Registration</title>
+  <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body style="font-family: Arial; background: #f9f9f9;">
+
+  <h2 style="text-align:center; color:#007BFF;">Company Registration</h2>
+
+  <form id="companyRegisterForm" 
+        style="max-width:500px; margin:30px auto; background:white; padding:20px; border-radius:8px; box-shadow:0 0 10px rgba(0,0,0,0.1);">
+
+    <label>Company Name:</label><br>
+    <input type="text" id="name" required style="width:100%; padding:10px; margin-bottom:10px;"><br>
+
+    <label>Email:</label><br>
+    <input type="email" id="email" required style="width:100%; padding:10px; margin-bottom:10px;"><br>
+
+    <label>Password:</label><br>
+    <input type="password" id="password" required style="width:100%; padding:10px; margin-bottom:10px;"><br>
+
+    <label>Industry:</label><br>
+    <input type="text" id="industry" style="width:100%; padding:10px; margin-bottom:10px;"><br>
+
+    <label>Location:</label><br>
+    <input type="text" id="location" style="width:100%; padding:10px; margin-bottom:10px;"><br>
+
+    <button type="submit" 
+            style="width:100%; padding:12px; background:#007BFF; color:white; border:none; border-radius:5px; font-weight:bold;">
+      Register Company
+    </button>
+
+    <p id="responseMsg" style="text-align:center; margin-top:15px;"></p>
+  </form>
+
+  <script>
+    document.getElementById("companyRegisterForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const data = {
+        name: document.getElementById("name").value,
+        email: document.getElementById("email").value,
+        password: document.getElementById("password").value,
+        industry: document.getElementById("industry").value,
+        location: document.getElementById("location").value
+      };
+
+      const msg = document.getElementById("responseMsg");
+
+      try {
+        const response = await fetch("http://localhost:5000/api/company/register", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(data)
+        });
+
+        const result = await response.json();
+
+        if (response.ok) {
+          msg.style.color = "green";
+          msg.textContent = "✅ " + result.message;
+          document.getElementById("companyRegisterForm").reset();
+        } else {
+          msg.style.color = "red";
+          msg.textContent = "❌ " + (result.error || "Registration failed");
+        }
+      } catch (error) {
+        msg.style.color = "red";
+        msg.textContent = "⚠️ Could not connect to server.";
+      }
+    });
+  </script>
+</body>
+</html>
